@@ -51,6 +51,21 @@ Needs to contain all information to start with the initial validator set, includ
 
 For the Parity implementation the `hbbft_config_generator` tool generates a JSON data file which is read by `scripts/make_hbbft.js` in the posdao-contracts repository. The generated chain spec file includes the KeyGenHistory contract initialized with all Parts and Acks messages required to generate the required threshold encryption keys.
 
+## All Phases
+
+For all blocks the block reward contract is called as a system call, which is defined as:
+```
+    function reward(address[] calldata _benefactors, uint16[] calldata _kind, bool _isEpochEndBlock)
+```
+
+For all blocks the current epoch's threshold keys need to be re-constructable.
+Since the keys for the current epoch need to be available even when the **new** keys are being constructed we have two options:
+
+* Duplicate the Parts/Acks so the new Parts/Acks can be constructed at the same time.
+* Delete the current Parts/Acks
+  * Record the block id when the current epoch's keys are still available
+  * Emit an **event** which can be looked up to 
+
 ## Phase 1: Regular Block Creation
 
 The `pendingValidators` set returned by the `ValidatorSet` contract is empty in this phase, while the current validator set produces blocks according to the rules set in the chain spec.
