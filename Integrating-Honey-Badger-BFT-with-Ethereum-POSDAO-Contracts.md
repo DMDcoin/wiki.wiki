@@ -64,6 +64,11 @@ TBD:
 **Which function should be called in the Randomness contract?**
 **Should the random number be passed to the "BlockReward" contract instead? It would make sense since it does need the random number to select the next validator set.**
 
+Proposed new function signature:
+```
+function reward(address[] calldata _benefactors, uint16[] calldata _kind, bool _isEpochEndBlock, U256 random_number)
+```
+
 For all blocks the current epoch's threshold keys need to be reconstructable.
 Since the keys for the current epoch need to be available even when the Parts/Acks for the **next** epoch are overwriting them we need to provide the block id where the keys for the **current** validator set available.
 
