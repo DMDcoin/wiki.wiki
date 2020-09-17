@@ -63,6 +63,7 @@ In addition for all blocks the `Randomness` contract needs to be called as a sys
 TBD:
 **Which function should be called in the Randomness contract?**
 **Should the random number be passed to the "BlockReward" contract instead? It would make sense since it does need the random number to select the next validator set.**
+Impossible, since the randomness contract needs to be executed first (as engine transaction), while the reward contract is called last on "on_close_block()".
 
 Proposed new function signature:
 ```
