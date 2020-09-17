@@ -58,6 +58,10 @@ For all blocks the block reward contract is called as a system call, which is de
     function reward(address[] calldata _benefactors, uint16[] calldata _kind, bool _isEpochEndBlock)
 ```
 
+In addition for all blocks the `Randomness` contract needs to be called as a system call.
+TBD:
+**Which function should be called in the Randomness contract?**
+
 For all blocks the current epoch's threshold keys need to be re-constructable.
 Since the keys for the current epoch need to be available even when they are getting overwritten by the **new** Parts/Acks we need to store the block where the keys for the **current** validator set are available.
 
@@ -68,10 +72,6 @@ TBD:
 ## Phase 1: Regular Block Creation
 
 The `pendingValidators` set returned by the `ValidatorSet` contract is empty in this phase, while the current validator set produces blocks according to the rules set in the chain spec.
-
-All clients call `BlockReward` and `Randomness` contracts for every block (as system call).
-
-**TBD**: Which functions specifically should be called in these contracts?
 
 Expected side-effects:
 
