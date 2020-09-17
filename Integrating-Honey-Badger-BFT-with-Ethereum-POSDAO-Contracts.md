@@ -59,14 +59,16 @@ For all blocks the block reward contract is called as a system call, which is de
 ```
 
 In addition for all blocks the `Randomness` contract needs to be called as a system call.
+
 TBD:
 **Which function should be called in the Randomness contract?**
+**Should the random number be passed to the "BlockReward" contract instead? It would make sense since it does need the random number to select the next validator set.**
 
-For all blocks the current epoch's threshold keys need to be re-constructable.
-Since the keys for the current epoch need to be available even when they are getting overwritten by the **new** Parts/Acks we need to store the block where the keys for the **current** validator set are available.
+For all blocks the current epoch's threshold keys need to be reconstructable.
+Since the keys for the current epoch need to be available even when the Parts/Acks for the **next** epoch are overwriting them we need to provide the block id where the keys for the **current** validator set available.
 
 TBD:
-**To that purpose we simply record the block id of the first block in the new epoch and make it available thorough the Validator Set contract.**
+**To that purpose we simply record the block id of the first block in the new epoch and make it available thorough the Validator Set contract. We call the exposed contract variable "epochFirstBlock"**
 
 
 ## Phase 1: Regular Block Creation
@@ -75,7 +77,7 @@ The `pendingValidators` set returned by the `ValidatorSet` contract is empty in 
 
 Expected side-effects:
 
-* The calls to `BlockReward` and/or `Randomness` contracts should check if a new pending validator set should be selected.
+* The calls to `BlockReward` contracts should check if a new pending validator set should be selected.
 
 For all clients, not only current validators, to be able to call the Randomness contract the random number has to be stored with the block (possibly in the block header).
 
