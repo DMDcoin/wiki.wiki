@@ -41,15 +41,15 @@ In the following sections we describe these interactions with the POSDAO contrac
 
 `Current Validator Set`: Validators active in the current epoch.
 
-`Candidate Validator Set`: Validators available for the next epoch.
+`Candidate Validator Set`: Potential validators for the next epoch.
 
-`Pending Validator Set`: Validators chosen for the next epoch.
+`Pending Validator Set`: Validators chosen for the next epoch, but not active yet.
 
 ## Initial Chain Spec
 
 Needs to contain all information to start with the initial validator set, including KeyGenHistory contract state.
 
-For the Parity implementation the `hbbft_config_generator` tool generates a JSON data file which is read by `scripts/make_hbbft.js` in the posdao-contracts repository. The generated chain spec file includes the KeyGenHistory contract initialized with all Parts and Acks messages required to generate the required threshold encryption keys.
+For the OpenEthereum implementation the `hbbft_config_generator` tool generates a JSON data file which is read by `scripts/make_hbbft.js` in the posdao-contracts repository. The generated chain spec file includes the KeyGenHistory contract initialized with all Parts and Acks messages required to generate the required threshold encryption keys.
 
 ## All Phases
 
@@ -59,12 +59,11 @@ For all blocks the block reward contract is called as a system call, which is de
 ```
 
 For all blocks the current epoch's threshold keys need to be re-constructable.
-Since the keys for the current epoch need to be available even when the **new** keys are being constructed we have two options:
+Since the keys for the current epoch need to be available even when they are getting overwritten by the **new** Parts/Acks we need to store the block where the keys for the **current** validator set are available.
 
-* Duplicate the Parts/Acks so the new Parts/Acks can be constructed at the same time.
-* Delete the current Parts/Acks
-  * Record the block id when the current epoch's keys are still available
-  * Emit an **event** which can be looked up to 
+TBD:
+**To that purpose we simply record the block id of the first block in the new epoch and make it available thorough the Validator Set contract.**
+
 
 ## Phase 1: Regular Block Creation
 
